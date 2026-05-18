@@ -6,10 +6,12 @@ import { UserNameData,PasswordData,Practice_URL } from "../TestData/Login_data"
 import { Login_Negative_Password } from "../Page/Login_Negative_Password_Page"
 import { AutomationUrl, UserNameNegativeData,PasswordData1 } from "../TestData/Login_Negative_UserName_Data"
 import { UserName_Negative_Pwd_Data,Password_Negative_Data,Negative_Pwd_URL_Data } from "../TestData/Login_Negative_Password_Data"
+import { Check_Box_Enable } from "../Page/CheckBox_Page"
+import { Check_Box_URL } from "../TestData/CheckBox_Data"
 
 
 //  Login Page 
-
+ 
 test('Test case 1: Positive LogIn test',async({page})=>{
     const PositiveLogin = new Login_Page_case1(page)
 
@@ -34,4 +36,13 @@ const NegativePasswordLogin = new Login_Negative_Password(page)
 await page.goto(Negative_Pwd_URL_Data)
 await NegativePasswordLogin.Login_Negative_passwordMethod(UserName_Negative_Pwd_Data,Password_Negative_Data)
 
+})
+
+test ('check box enable',async({page})=>{
+
+    const Click_Check_box = new Check_Box_Enable(page)
+
+    await page.goto(Check_Box_URL)
+    await Click_Check_box.CheckBox_Enable_Method()
+ 
 })
