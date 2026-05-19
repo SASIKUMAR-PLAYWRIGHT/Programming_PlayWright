@@ -8,6 +8,8 @@ import { AutomationUrl, UserNameNegativeData,PasswordData1 } from "../TestData/L
 import { UserName_Negative_Pwd_Data,Password_Negative_Data,Negative_Pwd_URL_Data } from "../TestData/Login_Negative_Password_Data"
 import { Check_Box_Enable } from "../Page/CheckBox_Page"
 import { Check_Box_URL } from "../TestData/CheckBox_Data"
+import { Dynamic_Drop_Down } from "../Page/Dynamic_DropDown_page"
+import { Drop_Down_URL } from "../TestData/Dynamic_dropDown_data"
 
 
 //  Login Page 
@@ -44,5 +46,14 @@ test ('check box enable',async({page})=>{
 
     await page.goto(Check_Box_URL)
     await Click_Check_box.CheckBox_Enable_Method()
+ 
+})
+
+test ('Dynamic Drop Down',async({page})=>{
+
+    const drop = new Dynamic_Drop_Down(page)
+
+    await page.goto(Drop_Down_URL)
+    await drop.Dynamic_Drop_Down_Method()
  
 })
